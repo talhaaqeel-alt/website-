@@ -1,0 +1,35 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<style>
+p{
+width:200px;
+height: 200px;
+background-color: red;
+color:white;
+border:1px solid green;
+}
+</style>
+<script src="jquery-4.1.0.min.js"></script>
+<script>
+$(function(){
+$("#btn1").click(function()
+{
+$("p").fadeIn(2000)
+})
+$("#btn2").click(function()
+{
+//$("p").css("color","green")
+$("p").fadeOut(2000)
+})
+})
+</script>
+</head>
+<body>
+<p>This is para</p>
+<button id="btn2">FadeOut</button>
+<button id="btn1">FadeIn</button>
+</body>
+</html>

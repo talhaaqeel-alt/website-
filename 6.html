@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Oxford University Admission & Registration Form</title>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-hover: #1d4ed8;
+      --bg: #f3f4f6;
+      --card-bg: #ffffff;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #d1d5db;
+      --error: #dc2626;
+      --success: #16a34a;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      padding: 30px 15px;
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 920px;
+      margin: 0 auto;
+      background: var(--card-bg);
+      border-radius: 10px;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+      overflow: hidden;
+    }
+
+    .header {
+      background: var(--primary);
+      color: #fff;
+      padding: 28px 32px;
+      text-align: center;
+    }
+
+    .header h1 {
+      font-size: 1.75rem;
+      margin-bottom: 6px;
+    }
+
+    .header p {
+      font-size: 0.95rem;
+      opacity: 0.9;
+    }
+
+    form {
+      padding: 32px;
+    }
+
+    fieldset {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+
+    legend {
+      font-weight: 700;
+      color: var(--primary);
+      padding: 0 10px;
+      font-size: 1.05rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 16px;
+    }
+
+    .full-width {
+      grid-column: 1 / -1;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+    }
+
+    label {
+      font-size: 0.9rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+
+    label span.req {
+      color: var(--error);
+    }
+
+    input,
+    select,
+    textarea {
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      font-size: 0.95rem;
+      transition: border-color 0.2s;
+    }
+
+    input:focus,
+    select:focus,
+    textarea:focus {
+      outline: none;
+      border-color: var(--primary);
+    }
+
+    .radio-group,
+    .checkbox-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      padding-top: 6px;
+    }
+
+    .radio-group label,
+    .checkbox-group label {
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 8px;
+    }
+
+    th,
+    td {
+      border: 1px solid var(--border);
+      padding: 8px;
+      text-align: left;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background-color: #f9fafb;
+    }
+
+    td input {
+      width: 100%;
+      padding: 6px 8px;
+    }
+
+    .declaration {
+      background: #f9fafb;
+      padding: 16px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      margin-bottom: 24px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      justify-content: flex-end;
+    }
+
+    button {
+      padding: 12px 24px;
+      border: none;
+      border-radius: 6px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .btn-submit {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-submit:hover {
+      background: var(--primary-hover);
+    }
+
+    .btn-reset {
+      background: #e5e7eb;
+      color: var(--text);
+    }
+
+    .btn-reset:hover {
+      background: #d1d5db;
+    }
+
+    #statusMessage {
+      display: none;
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 6px;
+      background: #dcfce7;
+      color: var(--success);
+      font-weight: 600;
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      form {
+        padding: 20px;
+      }
+      table, thead, tbody, th, td, tr {
+        display: block;
+      }
+      thead {
+        display: none;
+      }
+      tr {
+        margin-bottom: 12px;
+        border: 1px solid var(--border);
+        border-radius: 6px;
+        padding: 8px;
+      }
+      td {
+        border: none;
+        padding: 4px 0;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <div class="header">
+      <h1>Oxford University Admission & Registration Form</h1>
+      <p>Academic Session 2026–2027 | Please complete all required fields accurately</p>
+    </div>
+
+    <form id="admissionForm" enctype="multipart/form-data">
+      <!-- 1. Personal Information -->
+      <fieldset>
+        <legend>1. Personal Information</legend>
+        <div class="grid">
+          <div class="form-group">
+            <label for="firstName">First Name <span class="req">*</span></label>
+            <input type="text" id="firstName" name="firstName" required placeholder="e.g., Ali" />
+          </div>
+
+          <div class="form-group">
+            <label for="lastName">Last Name <span class="req">*</span></label>
+            <input type="text" id="lastName" name="lastName" required placeholder="e.g., Khan" />
+          </div>
+
+          <div class="form-group">
+            <label for="dob">Date of Birth <span class="req">*</span></label>
+            <input type="date" id="dob" name="dob" required />
+          </div>
+
+          <div class="form-group">
+            <label>Gender <span class="req">*</span></label>
+            <div class="radio-group">
+              <label><input type="radio" name="gender" value="Male" required /> Male</label>
+              <label><input type="radio" name="gender" value="Female" /> Female</label>
+              <label><input type="radio" name="gender" value="Other" /> Other</label>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="nationalId">National ID / CNIC / Passport No. <span class="req">*</span></label>
+            <input type="text" id="nationalId" name="nationalId" required placeholder="e.g., 42101-1234567-1" />
+          </div>
+
+          <div class="form-group">
+            <label for="nationality">Nationality <span class="req">*</span></label>
+            <input type="text" id="nationality" name="nationality" required placeholder="e.g., Pakistani" />
+          </div>
+
+          <div class="form-group">
+            <label for="bloodGroup">Blood Group</label>
+            <select id="bloodGroup" name="bloodGroup">
+              <option value="">-- Select --</option>
+              <option>A+</option><option>A-</option>
+              <option>B+</option><option>B-</option>
+              <option>O+</option><option>O-</option>
+              <option>AB+</option><option>AB-</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="religion">Religion</label>
+            <input type="text" id="religion" name="religion" placeholder="Optional" />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 2. Contact & Address Details -->
+      <fieldset>
+        <legend>2. Contact & Residential Details</legend>
+        <div class="grid">
+          <div class="form-group">
+            <label for="email">Email Address <span class="req">*</span></label>
+            <input type="email" id="email" name="email" required placeholder="student@example.com" />
+          </div>
+
+          <div class="form-group">
+            <label for="phone">Mobile Number <span class="req">*</span></label>
+            <input type="tel" id="phone" name="phone" required placeholder="+92 300 1234567" />
+          </div>
+
+          <div class="form-group">
+            <label for="city">City <span class="req">*</span></label>
+            <input type="text" id="city" name="city" required />
+          </div>
+
+          <div class="form-group">
+            <label for="postalCode">Postal / Zip Code <span class="req">*</span></label>
+            <input type="text" id="postalCode" name="postalCode" required />
+          </div>
+
+          <div class="form-group full-width">
+            <label for="address">Permanent Residential Address <span class="req">*</span></label>
+            <textarea id="address" name="address" rows="3" required placeholder="House/Street, Area, Province/State, Country"></textarea>
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 3. Parent / Guardian Information -->
+      <fieldset>
+        <legend>3. Parent / Guardian Information</legend>
+        <div class="grid">
+          <div class="form-group">
+            <label for="fatherName">Father's / Guardian's Full Name <span class="req">*</span></label>
+            <input type="text" id="fatherName" name="fatherName" required />
+          </div>
+
+          <div class="form-group">
+            <label for="fatherOccupation">Occupation <span class="req">*</span></label>
+            <input type="text" id="fatherOccupation" name="fatherOccupation" required />
+          </div>
+
+          <div class="form-group">
+            <label for="guardianPhone">Emergency Contact Number <span class="req">*</span></label>
+            <input type="tel" id="guardianPhone" name="guardianPhone" required />
+          </div>
+
+          <div class="form-group">
+            <label for="annualIncome">Annual Household Income (USD / PKR)</label>
+            <input type="text" id="annualIncome" name="annualIncome" placeholder="For scholarship assessment" />
+          </div>
+        </div>
+      </fieldset>
+
+      <!-- 4. Program & Admission Preferences -->
+      <fieldset>
+        <legend>4. Program & Admission Preferences</legend>
+        <div class="grid">
+          <div class="form-group">
+            <label for="degreeLevel">Degree Level <span class="req">*</span></label>
+            <select id="degreeLevel" name="degreeLevel" required>
+              <option value="">-- Select Level --</option>
+              <option value="Undergraduate">Undergraduate (BS / BA / BSc)</option>
+              <option value="Graduate">Graduate (MS / MBA / MPhil)</option>
+                            <option value="Graduate">Graduate B.COM</option>
+                                          <option value="Graduate">Graduate BBA</option>
+                                                        <option value="Graduate">Graduate BA (Bachelor of Arts)</option>

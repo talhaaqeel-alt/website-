@@ -1,0 +1,27 @@
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="jquery-4.1.0.min.js"></script>
+    <script>
+        $(function(){
+            $("#btn1").click(function(){
+                $("#box").animate({height:"400px"});
+            })
+             $("#btn2").click(function(){
+                $("#box").animate({height:"100px"});
+            })
+        })
+    </script>
+</head>
+<body>
+    <button id="btn1">Increase Height</button>
+    <button id="btn2">Reset Height</button>
+    <div id="box"
+    style="background-color: coral; height: 100px; width:100px; margin: 7px;"
+    >
+        
+    </div>
+</body>
+</html>

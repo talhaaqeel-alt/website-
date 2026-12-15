@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <style>
+        #box{
+            background-color: coral;
+            height: 100px;
+            width: 100px;
+            margin: 7px;
+            position: relative;
+        }
+    </style>
+    <script src="jquery-4.1.0.min.js"></script>
+    <script>
+        $(function(){
+            $("#btn1").click(function(){
+                $("#box").animate({
+                    left:"500px",
+                    opacity:"0.9",
+                    height:"toggle",
+                    width:"toggle",
+                },
+                {
+                    duration:3000,
+                    easing:"linear",
+                    complete:function(){
+                        $(this).after("<p>Reaches to maximum height and width</p>")
+                    }
+                })
+            })
+        })
+    </script>
+</head>
+<body>
+    <button id="btn1">Increase Size</button>
+    <div id="box"></div>
+</body>
+</html>

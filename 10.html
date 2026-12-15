@@ -1,0 +1,35 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document</title>
+<style>
+p{
+width:200px;
+height: 200px;
+background-color: red;
+color:white;
+border:1px solid green;
+display: none;
+}
+</style>
+<script src="jquery-4.1.0.min.js"></script>
+<script>
+$(function(){
+$("#btn1").click(function()
+{
+$("p").slideDown("slow")
+})
+$("#btn2").click(function()
+{
+$("p").slideUp("slow")
+})
+})
+</script>
+</head>
+<body>
+<p>This is </p>
+<button id="btn1">SlideDown</button>
+<button id="btn2">SlideUp</button>
+</body>
+</html>
